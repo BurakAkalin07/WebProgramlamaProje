@@ -1,0 +1,26 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using WebProgramlamaProje.Models
+@inject SignInManager<Kullanici> GirisYoneticisi
+
+<ul class="navbar-nav">
+    @if (GirisYoneticisi.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <span class="nav-link text-dark">Merhaba, @User.Identity?.Name</span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Hesap" asp-action="Cikis" method="post" class="form-inline">
+                <button type="submit" class="nav-link btn btn-link text-dark">Çıkış</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Giris">Giriş</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Kayit">Kayıt</a>
+        </li>
+    }
+</ul>
