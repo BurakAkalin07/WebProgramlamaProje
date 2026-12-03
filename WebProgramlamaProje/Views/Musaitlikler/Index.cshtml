@@ -1,0 +1,81 @@
+﻿@model WebProgramlamaProje.Models.Veteriner
+@{
+    ViewData["Title"] = "Müsaitlik";
+
+    var gunAdlari = new Dictionary<DayOfWeek, string>
+    {
+        { DayOfWeek.Monday, "Pazartesi" },
+        { DayOfWeek.Tuesday, "Salı" },
+        { DayOfWeek.Wednesday, "Çarşamba" },
+        { DayOfWeek.Thursday, "Perşembe" },
+        { DayOfWeek.Friday, "Cuma" },
+        { DayOfWeek.Saturday, "Cumartesi" },
+        { DayOfWeek.Sunday, "Pazar" }
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Müsaitlik: @Model.AdSoyad</h2>
+    <a asp-controller="Veterinerler" asp-action="Index" class="btn btn-secondary">Veterinerlere dön</a>
+</div>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<form asp-action="Ekle" method="post" class="row g-2 align-items-end mb-4">
+    <input type="hidden" name="veterinerId" value="@Model.Id" />
+
+    <div class="col-md-3">
+        <label class="form-label">Gün</label>
+        <select name="gun" class="form-select" required>
+            @foreach (var g in gunAdlari)
+            {
+                <option value="@((int)g.Key)">@g.Value</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Başlangıç</label>
+        <input type="time" name="baslangic" class="form-control" value="09:00" required />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Bitiş</label>
+        <input type="time" name="bitis" class="form-control" value="12:00" required />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-success">Ekle</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Gün</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Musaitlikler.OrderBy(x => x.Gun == DayOfWeek.Sunday ? 7 : (int)x.Gun).ThenBy(x => x.Baslangic))
+        {
+            <tr>
+                <td>@gunAdlari[m.Gun]</td>
+                <td>@m.Baslangic.ToString("hh\\:mm")</td>
+                <td>@m.Bitis.ToString("hh\\:mm")</td>
+                <td class="text-end">
+                    <form asp-action="Sil" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@m.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

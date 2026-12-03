@@ -2,7 +2,12 @@ using Microsoft.EntityFrameworkCore;
 using WebProgramlamaProje.Data;
 using Microsoft.AspNetCore.Identity;
 using WebProgramlamaProje.Models;
+using System.Globalization;
 var builder = WebApplication.CreateBuilder(args);
+
+var kultur = new CultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentCulture = kultur;
+CultureInfo.DefaultThreadCurrentUICulture = kultur;
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

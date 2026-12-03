@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using WebProgramlamaProje.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace WebProgramlamaProje.Data;
 
@@ -9,6 +10,20 @@ public static class VeriTohumlayici
     {
         var rolYoneticisi = sp.GetRequiredService<RoleManager<IdentityRole>>();
         var kullaniciYoneticisi = sp.GetRequiredService<UserManager<Kullanici>>();
+
+        var db = sp.GetRequiredService<UygulamaDbContext>();
+        if (!await db.Klinikler.AnyAsync())
+        {
+            db.Klinikler.Add(new Klinik
+            {
+                Ad = "Sakarya Veteriner Kliniği",
+                Adres = "Adapazarı, Sakarya",
+                Telefon = "0264 000 00 00",
+                AcilisSaati = new TimeSpan(9, 0, 0),
+                KapanisSaati = new TimeSpan(18, 0, 0)
+            });
+            await db.SaveChangesAsync();
+        }
 
         foreach (var rol in new[] { "Admin", "Veteriner", "Uye" })
         {
