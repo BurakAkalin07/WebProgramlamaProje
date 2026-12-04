@@ -1,0 +1,17 @@
+﻿@model WebProgramlamaProje.ViewModels.EvcilHayvanFormViewModel
+@{
+    ViewData["Title"] = "Yeni Evcil Hayvan";
+}
+
+<h2 class="mb-4">Yeni Evcil Hayvan</h2>
+
+<form asp-action="Olustur" method="post" class="col-md-5">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

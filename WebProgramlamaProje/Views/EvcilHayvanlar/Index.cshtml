@@ -1,0 +1,65 @@
+﻿@model List<WebProgramlamaProje.Models.EvcilHayvan>
+@{
+    ViewData["Title"] = "Evcil Hayvanlar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Evcil Hayvanlar</h2>
+    @if (User.IsInRole("Uye"))
+    {
+        <a asp-action="Olustur" class="btn btn-success">Yeni Evcil Hayvan</a>
+    }
+</div>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı evcil hayvan yok.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Adı</th>
+                <th>Tür</th>
+                <th>Irk</th>
+                <th>Doğum Tarihi</th>
+                <th>Kilo (kg)</th>
+                @if (User.IsInRole("Admin"))
+                {
+                    <th>Sahibi</th>
+                }
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var h in Model)
+            {
+                <tr>
+                    <td>@h.Ad</td>
+                    <td>@h.Tur</td>
+                    <td>@h.Irk</td>
+                    <td>@h.DogumTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@h.Kilo.ToString("0.##")</td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <td>@h.Sahip?.AdSoyad</td>
+                    }
+                    <td class="text-end">
+                        <a asp-action="Duzenle" asp-route-id="@h.Id" class="btn btn-sm btn-primary">Düzenle</a>
+                        <a asp-action="Sil" asp-route-id="@h.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
