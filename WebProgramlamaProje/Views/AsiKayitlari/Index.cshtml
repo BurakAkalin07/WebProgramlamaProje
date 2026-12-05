@@ -1,0 +1,69 @@
+﻿@model List<WebProgramlamaProje.Models.AsiKaydi>
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+    bool yonetebilir = User.IsInRole("Admin") || User.IsInRole("Veteriner");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Aşı Kayıtları</h2>
+    <div>
+        <a asp-action="Yaklasan" class="btn btn-outline-primary">Yaklaşan Aşılar</a>
+        @if (yonetebilir)
+        {
+            <a asp-action="Olustur" class="btn btn-success">Yeni Aşı Kaydı</a>
+        }
+    </div>
+</div>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Kayıt bulunamadı.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Evcil Hayvan</th>
+                @if (yonetebilir)
+                {
+                    <th>Sahibi</th>
+                }
+                <th>Aşı</th>
+                <th>Yapılma Tarihi</th>
+                <th>Sonraki Doz</th>
+                @if (yonetebilir)
+                {
+                    <th></th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.EvcilHayvan?.Ad</td>
+                    @if (yonetebilir)
+                    {
+                        <td>@a.EvcilHayvan?.Sahip?.AdSoyad</td>
+                    }
+                    <td>@a.AsiAdi</td>
+                    <td>@a.YapilmaTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                    @if (yonetebilir)
+                    {
+                        <td class="text-end">
+                            <a asp-action="Duzenle" asp-route-id="@a.Id" class="btn btn-sm btn-primary">Düzenle</a>
+                            <a asp-action="Sil" asp-route-id="@a.Id" class="btn btn-sm btn-danger">Sil</a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}

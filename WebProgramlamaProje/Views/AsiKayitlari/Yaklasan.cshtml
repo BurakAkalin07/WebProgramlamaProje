@@ -1,0 +1,39 @@
+﻿@model List<WebProgramlamaProje.Models.AsiKaydi>
+@{
+    ViewData["Title"] = "Yaklaşan Aşılar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Yaklaşan Aşılar (30 gün)</h2>
+    <a asp-action="Index" class="btn btn-secondary">Tüm kayıtlar</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Önümüzdeki 30 gün içinde yaklaşan aşı yok.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Evcil Hayvan</th>
+                <th>Aşı</th>
+                <th>Sonraki Doz</th>
+                <th>Kalan Gün</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                var kalan = (a.SonrakiDozTarihi!.Value.Date - DateTime.Today).Days;
+                <tr>
+                    <td>@a.EvcilHayvan?.Ad</td>
+                    <td>@a.AsiAdi</td>
+                    <td>@a.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy")</td>
+                    <td>@kalan</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
