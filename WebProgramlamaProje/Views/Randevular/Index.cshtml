@@ -1,0 +1,69 @@
+﻿@using WebProgramlamaProje.Models
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Randevular";
+
+    string Renk(RandevuDurum d) => d switch
+    {
+        RandevuDurum.Bekliyor => "warning text-dark",
+        RandevuDurum.Onaylandi => "success",
+        RandevuDurum.Reddedildi => "danger",
+        _ => "secondary"
+    };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Randevular</h2>
+    @if (User.IsInRole("Uye"))
+    {
+        <a asp-action="Al" class="btn btn-success">Randevu Al</a>
+    }
+</div>
+
+@if (TempData["Mesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz randevu yok.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Tarih / Saat</th>
+                <th>Evcil Hayvan</th>
+                @if (User.IsInRole("Admin"))
+                {
+                    <th>Sahibi</th>
+                }
+                <th>Hizmet</th>
+                <th>Veteriner</th>
+                <th>Süre</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@r.EvcilHayvan?.Ad</td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <td>@r.EvcilHayvan?.Sahip?.AdSoyad</td>
+                    }
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.Veteriner?.AdSoyad</td>
+                    <td>@r.SureDakika dk</td>
+                    <td>@r.Ucret.ToString("N2") TL</td>
+                    <td><span class="badge bg-@Renk(r.Durum)">@r.Durum</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

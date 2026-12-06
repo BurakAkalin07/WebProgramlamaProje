@@ -3,6 +3,7 @@ using WebProgramlamaProje.Data;
 using Microsoft.AspNetCore.Identity;
 using WebProgramlamaProje.Models;
 using System.Globalization;
+using WebProgramlamaProje.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 var kultur = new CultureInfo("en-US");
@@ -31,6 +32,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
 });
+
+builder.Services.AddScoped<IRandevuServisi, RandevuServisi>();
 
 var app = builder.Build();
 

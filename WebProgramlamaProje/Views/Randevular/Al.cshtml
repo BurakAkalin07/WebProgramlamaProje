@@ -1,0 +1,145 @@
+﻿@model WebProgramlamaProje.ViewModels.RandevuAlViewModel
+@{
+    ViewData["Title"] = "Randevu Al";
+    var bugun = DateTime.Today.ToString("yyyy-MM-dd");
+    var hayvanListesi = new SelectList(Model.Hayvanlar, "Id", "Ad");
+    var hizmetListesi = new SelectList(
+        Model.Hizmetler.Select(h => new { h.Id, Etiket = h.Ad + " (" + h.SureDakika + " dk, " + h.Ucret.ToString("N2") + " TL)" }),
+        "Id",
+        "Etiket");
+}
+
+<h2 class="mb-4">Randevu Al</h2>
+
+@if (!Model.Hayvanlar.Any())
+{
+    <div class="alert alert-warning">
+        Randevu almak için önce bir evcil hayvan eklemelisiniz.
+        <a asp-controller="EvcilHayvanlar" asp-action="Olustur">Evcil hayvan ekle</a>
+    </div>
+}
+else
+{
+    <form asp-action="Al" method="post" class="col-md-6">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="EvcilHayvanId" class="form-label"></label>
+            <select asp-for="EvcilHayvanId" class="form-select" asp-items="hayvanListesi">
+                <option value="0">Seçiniz</option>
+            </select>
+            <span asp-validation-for="EvcilHayvanId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="HizmetId" class="form-label"></label>
+            <select asp-for="HizmetId" class="form-select" asp-items="hizmetListesi">
+                <option value="0">Seçiniz</option>
+            </select>
+            <span asp-validation-for="HizmetId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VeterinerId" class="form-label"></label>
+            <select asp-for="VeterinerId" class="form-select">
+                <option value="0">Önce hizmet seçiniz</option>
+            </select>
+            <span asp-validation-for="VeterinerId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Tarih" class="form-label"></label>
+            <input asp-for="Tarih" class="form-control" min="@bugun" />
+            <span asp-validation-for="Tarih" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Saat" class="form-label"></label>
+            <select asp-for="Saat" class="form-select">
+                <option value="">Önce veteriner ve tarih seçiniz</option>
+            </select>
+            <span asp-validation-for="Saat" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Randevu Talep Et</button>
+        <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(function () {
+            var veterinerUrl = '@Url.Action("VeterinerleriGetir", "Randevular")';
+            var saatUrl = '@Url.Action("SaatleriGetir", "Randevular")';
+            var seciliVeteriner = @Model.VeterinerId;
+            var seciliSaat = @Json.Serialize(Model.Saat ?? "");
+
+            function saatleriYukle() {
+                var veterinerId = $('#VeterinerId').val();
+                var hizmetId = $('#HizmetId').val();
+                var tarih = $('#Tarih').val();
+                var $saat = $('#Saat');
+
+                $saat.empty();
+                if (veterinerId === '0' || hizmetId === '0' || !tarih) {
+                    $saat.append($('<option>').val('').text('Önce veteriner ve tarih seçiniz'));
+                    return;
+                }
+
+                $.getJSON(saatUrl, { veterinerId: veterinerId, hizmetId: hizmetId, tarih: tarih }, function (saatler) {
+                    if (saatler.length === 0) {
+                        $saat.append($('<option>').val('').text('Bu gün için uygun saat yok'));
+                        return;
+                    }
+                    $saat.append($('<option>').val('').text('Saat seçiniz'));
+                    $.each(saatler, function (i, s) {
+                        $saat.append($('<option>').val(s).text(s));
+                    });
+                    if (seciliSaat) {
+                        $saat.val(seciliSaat);
+                        seciliSaat = '';
+                    }
+                });
+            }
+
+            function veterinerleriYukle() {
+                var hizmetId = $('#HizmetId').val();
+                var $vet = $('#VeterinerId');
+
+                $vet.empty();
+                if (hizmetId === '0') {
+                    $vet.append($('<option>').val('0').text('Önce hizmet seçiniz'));
+                    saatleriYukle();
+                    return;
+                }
+
+                $.getJSON(veterinerUrl, { hizmetId: hizmetId }, function (liste) {
+                    if (liste.length === 0) {
+                        $vet.append($('<option>').val('0').text('Bu hizmeti veren veteriner yok'));
+                        saatleriYukle();
+                        return;
+                    }
+                    $vet.append($('<option>').val('0').text('Seçiniz'));
+                    $.each(liste, function (i, v) {
+                        $vet.append($('<option>').val(v.id).text(v.adSoyad + ' (' + v.uzmanlikAlani + ')'));
+                    });
+                    if (seciliVeteriner > 0) {
+                        $vet.val(seciliVeteriner);
+                        seciliVeteriner = 0;
+                    }
+                    saatleriYukle();
+                });
+            }
+
+            $('#HizmetId').on('change', function () { seciliVeteriner = 0; seciliSaat = ''; veterinerleriYukle(); });
+            $('#VeterinerId').on('change', saatleriYukle);
+            $('#Tarih').on('change', saatleriYukle);
+
+            if ($('#HizmetId').val() !== '0') {
+                veterinerleriYukle();
+            }
+        });
+    </script>
+}
