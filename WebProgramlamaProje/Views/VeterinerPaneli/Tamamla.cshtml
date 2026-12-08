@@ -1,0 +1,28 @@
+﻿@model WebProgramlamaProje.ViewModels.RandevuTamamlaViewModel
+@{
+    ViewData["Title"] = "Randevuyu Tamamla";
+}
+
+<h2 class="mb-3">Randevuyu Tamamla</h2>
+
+<div class="alert alert-secondary">
+    <strong>@Model.HayvanAdi</strong> / @Model.HizmetAdi / @Model.Baslangic.ToString("dd.MM.yyyy HH:mm")
+</div>
+
+<form asp-action="Tamamla" asp-route-id="@Model.Id" method="post" class="col-md-7">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="MuayeneNotu" class="form-label"></label>
+        <textarea asp-for="MuayeneNotu" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="MuayeneNotu" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Tamamla</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
