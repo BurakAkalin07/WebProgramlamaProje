@@ -8,7 +8,17 @@
         RandevuDurum.Bekliyor => "warning text-dark",
         RandevuDurum.Onaylandi => "success",
         RandevuDurum.Reddedildi => "danger",
+        RandevuDurum.Tamamlandi => "primary",
         _ => "secondary"
+    };
+
+    string Metin(RandevuDurum d) => d switch
+    {
+        RandevuDurum.Bekliyor => "Bekliyor",
+        RandevuDurum.Onaylandi => "Onaylandı",
+        RandevuDurum.Reddedildi => "Reddedildi",
+        RandevuDurum.Tamamlandi => "Tamamlandı",
+        _ => "İptal"
     };
 }
 
@@ -23,6 +33,10 @@
 @if (TempData["Mesaj"] != null)
 {
     <div class="alert alert-success">@TempData["Mesaj"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
 }
 
 @if (!Model.Any())
@@ -45,6 +59,7 @@ else
                 <th>Süre</th>
                 <th>Ücret</th>
                 <th>Durum</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -57,11 +72,26 @@ else
                     {
                         <td>@r.EvcilHayvan?.Sahip?.AdSoyad</td>
                     }
-                    <td>@r.Hizmet?.Ad</td>
+                    <td>
+                        @r.Hizmet?.Ad
+                        @if (!string.IsNullOrEmpty(r.MuayeneNotu))
+                        {
+                            <div class="small text-muted">Muayene notu: @r.MuayeneNotu</div>
+                        }
+                    </td>
                     <td>@r.Veteriner?.AdSoyad</td>
                     <td>@r.SureDakika dk</td>
                     <td>@r.Ucret.ToString("N2") TL</td>
-                    <td><span class="badge bg-@Renk(r.Durum)">@r.Durum</span></td>
+                    <td><span class="badge bg-@Renk(r.Durum)">@Metin(r.Durum)</span></td>
+                    <td class="text-end">
+                        @if ((r.Durum == RandevuDurum.Bekliyor || r.Durum == RandevuDurum.Onaylandi) && r.Baslangic > DateTime.Now)
+                        {
+                            <form asp-action="Iptal" asp-route-id="@r.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Randevuyu iptal etmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">İptal Et</button>
+                            </form>
+                        }
+                    </td>
                 </tr>
             }
         </tbody>

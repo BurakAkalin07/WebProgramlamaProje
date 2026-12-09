@@ -5,7 +5,8 @@ public enum RandevuDurum
     Bekliyor,
     Onaylandi,
     Reddedildi,
-    Tamamlandi
+    Tamamlandi,
+    Iptal
 }
 
 public class Randevu

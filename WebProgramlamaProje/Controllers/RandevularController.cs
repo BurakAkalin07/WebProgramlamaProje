@@ -119,4 +119,38 @@ public class RandevularController : Controller
         var saatler = await _randevuServisi.UygunSaatleriGetirAsync(veterinerId, hizmetId, tarih);
         return Json(saatler.Select(s => s.ToString("HH:mm")));
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Iptal(int id)
+    {
+        var sorgu = _db.Randevular.Include(r => r.EvcilHayvan).AsQueryable();
+
+        if (!User.IsInRole("Admin"))
+        {
+            var kullaniciId = _kullaniciYoneticisi.GetUserId(User);
+            sorgu = sorgu.Where(r => r.EvcilHayvan!.SahipId == kullaniciId);
+        }
+
+        var randevu = await sorgu.FirstOrDefaultAsync(r => r.Id == id);
+        if (randevu == null) return NotFound();
+
+        if (randevu.Durum != RandevuDurum.Bekliyor && randevu.Durum != RandevuDurum.Onaylandi)
+        {
+            TempData["Hata"] = "Sadece bekleyen veya onaylanmış randevular iptal edilebilir.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        if (randevu.Baslangic <= DateTime.Now)
+        {
+            TempData["Hata"] = "Zamanı geçmiş randevu iptal edilemez.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        randevu.Durum = RandevuDurum.Iptal;
+        await _db.SaveChangesAsync();
+
+        TempData["Mesaj"] = "Randevu iptal edildi.";
+        return RedirectToAction(nameof(Index));
+    }
 }
