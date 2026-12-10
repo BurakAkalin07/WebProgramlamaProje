@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<h2 class="mb-3">Hizmet Raporu</h2>
+<p class="text-muted">
+    Randevu sayısı iptal ve reddedilenler hariç hesaplanır. Ciro yalnızca tamamlanan randevuların ücretlerinin toplamıdır.
+</p>
+
+<div id="hata" class="alert alert-danger d-none"></div>
+
+<table class="table table-striped" id="rapor">
+    <thead>
+        <tr>
+            <th>Hizmet</th>
+            <th class="text-end">Randevu Sayısı</th>
+            <th class="text-end">Tamamlanan</th>
+            <th class="text-end">Ciro (TL)</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+</table>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var url = '@Url.Content("~/api/raporlar/hizmetler")';
+
+            function para(sayi) {
+                return Number(sayi).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            $.getJSON(url)
+                .done(function (liste) {
+                    var toplamRandevu = 0, toplamTamamlanan = 0, toplamCiro = 0;
+
+                    $.each(liste, function (i, r) {
+                        toplamRandevu += r.randevuSayisi;
+                        toplamTamamlanan += r.tamamlananSayisi;
+                        toplamCiro += r.ciro;
+
+                        var $satir = $('<tr>');
+                        $satir.append($('<td>').text(r.hizmetAdi));
+                        $satir.append($('<td class="text-end">').text(r.randevuSayisi));
+                        $satir.append($('<td class="text-end">').text(r.tamamlananSayisi));
+                        $satir.append($('<td class="text-end">').text(para(r.ciro)));
+                        $('#rapor tbody').append($satir);
+                    });
+
+                    var $toplam = $('<tr class="fw-bold">');
+                    $toplam.append($('<td>').text('Toplam'));
+                    $toplam.append($('<td class="text-end">').text(toplamRandevu));
+                    $toplam.append($('<td class="text-end">').text(toplamTamamlanan));
+                    $toplam.append($('<td class="text-end">').text(para(toplamCiro)));
+                    $('#rapor tfoot').append($toplam);
+                })
+                .fail(function (xhr) {
+                    $('#hata').removeClass('d-none').text('Rapor alınamadı (HTTP ' + xhr.status + ').');
+                });
+        });
+    </script>
+}
