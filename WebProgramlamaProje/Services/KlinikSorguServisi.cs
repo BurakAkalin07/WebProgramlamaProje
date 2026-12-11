@@ -12,6 +12,8 @@ public interface IKlinikSorguServisi
     Task<AsiTakvimiDto?> AsiTakvimiGetirAsync(int evcilHayvanId, string kullaniciId, string rol);
     Task<List<HizmetRaporuDto>> HizmetRaporuAsync();
     Task<RandevuDto?> RandevuGetirAsync(int id, string kullaniciId, string rol);
+    Task<List<HizmetDto>> HizmetleriListeleAsync();
+    Task<List<HayvanOzetDto>> HayvanlariAdaGoreGetirAsync(string sahipId, string ad);
 }
 
 public class KlinikSorguServisi : IKlinikSorguServisi
@@ -133,5 +135,26 @@ public class KlinikSorguServisi : IKlinikSorguServisi
                 r.Ucret,
                 r.Durum.ToString()))
             .FirstOrDefaultAsync();
+    }
+
+    public async Task<List<HizmetDto>> HizmetleriListeleAsync()
+    {
+        return await _db.Hizmetler
+            .OrderBy(h => h.Ad)
+            .Select(h => new HizmetDto(h.Id, h.Ad, h.SureDakika, h.Ucret))
+            .ToListAsync();
+    }
+
+    // Sadece verilen kullanıcının hayvanları arasında, büyük/küçük harf fark etmeksizin ada göre arar
+    public async Task<List<HayvanOzetDto>> HayvanlariAdaGoreGetirAsync(string sahipId, string ad)
+    {
+        var hayvanlar = await _db.EvcilHayvanlar
+            .Where(e => e.SahipId == sahipId)
+            .Select(e => new HayvanOzetDto(e.Id, e.Ad))
+            .ToListAsync();
+
+        return hayvanlar
+            .Where(h => string.Equals(h.Ad, ad.Trim(), StringComparison.OrdinalIgnoreCase))
+            .ToList();
     }
 }

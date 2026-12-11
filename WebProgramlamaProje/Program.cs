@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Identity;
 using WebProgramlamaProje.Models;
 using System.Globalization;
 using WebProgramlamaProje.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 var builder = WebApplication.CreateBuilder(args);
 
 var kultur = new CultureInfo("en-US");
@@ -53,10 +55,23 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddScoped<IRandevuServisi, RandevuServisi>();
 builder.Services.AddScoped<IKlinikSorguServisi, KlinikSorguServisi>();
+builder.Services.AddSingleton<McpAnahtarServisi>();
+
+builder.Services
+    .AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, McpAnahtarKimlikDogrulama>(
+        McpAnahtarKimlikDogrulama.SemaAdi, options => { });
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services
+    .AddMcpServer()
+    .WithHttpTransport(options => options.Stateless = true)
+    .WithToolsFromAssembly();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -80,5 +95,10 @@ using (var scope = app.Services.CreateScope())
 {
     await VeriTohumlayici.BaslatAsync(scope.ServiceProvider);
 }
+
+app.MapMcp("/mcp").RequireAuthorization(new AuthorizeAttribute
+{
+    AuthenticationSchemes = McpAnahtarKimlikDogrulama.SemaAdi
+});
 
 app.Run();

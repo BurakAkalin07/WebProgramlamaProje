@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "MCP Erişim Anahtarı";
+    var anahtar = ViewBag.Anahtar as string;
+    var adres = $"{Context.Request.Scheme}://{Context.Request.Host}/mcp";
+}
+
+<h2 class="mb-3">MCP Erişim Anahtarı</h2>
+
+<p>
+    Yapay zekâ asistanları (Claude Desktop, VS Code, MCP Inspector) bu uygulamaya kendi adınıza bağlanabilir.
+    Bunun için aşağıdan bir anahtar alın ve istemcide <code>Authorization</code> başlığına
+    <code>Bearer anahtar</code> biçiminde girin. Anahtar 30 gün geçerlidir ve yalnızca sizin verilerinize erişir.
+</p>
+
+<p><strong>MCP adresi:</strong> <code>@adres</code></p>
+
+<form asp-action="Olustur" method="post" class="mb-4">
+    <button type="submit" class="btn btn-primary">Yeni Anahtar Oluştur</button>
+</form>
+
+@if (anahtar != null)
+{
+    <div class="alert alert-warning">
+        Anahtarı kimseyle paylaşmayın. Bu sayfadan ayrıldığınızda tekrar görüntülenmez, gerekirse yenisini oluşturun.
+        Geçerlilik sonu: @(((DateTime)ViewBag.Bitis).ToString("dd.MM.yyyy"))
+    </div>
+    <textarea class="form-control" rows="6" readonly>@anahtar</textarea>
+}

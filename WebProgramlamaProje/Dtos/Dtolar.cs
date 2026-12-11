@@ -29,3 +29,7 @@ public class RandevuOlusturIstegi
     [Required(ErrorMessage = "Baslangic gereklidir.")]
     public DateTime? Baslangic { get; set; }
 }
+
+public record HizmetDto(int Id, string Ad, int SureDakika, decimal Ucret);
+
+public record HayvanOzetDto(int Id, string Ad);
