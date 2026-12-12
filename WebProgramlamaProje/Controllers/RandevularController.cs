@@ -153,4 +153,67 @@ public class RandevularController : Controller
         TempData["Mesaj"] = "Randevu iptal edildi.";
         return RedirectToAction(nameof(Index));
     }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Onayla(int id)
+    {
+        var randevu = await _db.Randevular.FindAsync(id);
+        if (randevu == null) return NotFound();
+
+        if (randevu.Durum != RandevuDurum.Bekliyor)
+        {
+            TempData["Hata"] = "Sadece bekleyen randevular onaylanabilir.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        if (randevu.Baslangic <= DateTime.Now)
+        {
+            TempData["Hata"] = "Zamanı geçmiş randevu onaylanamaz.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        randevu.Durum = RandevuDurum.Onaylandi;
+        await _db.SaveChangesAsync();
+
+        TempData["Mesaj"] = "Randevu onaylandı.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Reddet(int id)
+    {
+        var randevu = await _db.Randevular.FindAsync(id);
+        if (randevu == null) return NotFound();
+
+        if (randevu.Durum != RandevuDurum.Bekliyor)
+        {
+            TempData["Hata"] = "Sadece bekleyen randevular reddedilebilir.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        randevu.Durum = RandevuDurum.Reddedildi;
+        await _db.SaveChangesAsync();
+
+        TempData["Mesaj"] = "Randevu reddedildi.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Sil(int id)
+    {
+        var randevu = await _db.Randevular.FindAsync(id);
+        if (randevu == null) return NotFound();
+
+        _db.Randevular.Remove(randevu);
+        await _db.SaveChangesAsync();
+
+        TempData["Mesaj"] = "Randevu silindi.";
+        return RedirectToAction(nameof(Index));
+    }
 }

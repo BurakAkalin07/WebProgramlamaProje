@@ -84,6 +84,24 @@ else
                     <td>@r.Ucret.ToString("N2") TL</td>
                     <td><span class="badge bg-@Renk(r.Durum)">@Metin(r.Durum)</span></td>
                     <td class="text-end">
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            if (r.Durum == RandevuDurum.Bekliyor)
+                            {
+                                <form asp-action="Onayla" asp-route-id="@r.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                                </form>
+                                <form asp-action="Reddet" asp-route-id="@r.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
+                                </form>
+                            }
+                            <form asp-action="Sil" asp-route-id="@r.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Randevu kalıcı olarak silinecek, emin misiniz?');">
+                                <button type="submit" class="btn btn-sm btn-outline-dark">Sil</button>
+                            </form>
+                        }
+
                         @if ((r.Durum == RandevuDurum.Bekliyor || r.Durum == RandevuDurum.Onaylandi) && r.Baslangic > DateTime.Now)
                         {
                             <form asp-action="Iptal" asp-route-id="@r.Id" method="post" class="d-inline"

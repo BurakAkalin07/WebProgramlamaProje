@@ -6,6 +6,7 @@ using System.Globalization;
 using WebProgramlamaProje.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
+using WebProgramlamaProje.Mcp;
 var builder = WebApplication.CreateBuilder(args);
 
 var kultur = new CultureInfo("en-US");
@@ -67,7 +68,8 @@ builder.Services.AddHttpContextAccessor();
 builder.Services
     .AddMcpServer()
     .WithHttpTransport(options => options.Stateless = true)
-    .WithToolsFromAssembly();
+    .WithTools<KlinikAraclari>();
+    
 
 var app = builder.Build();
 
@@ -91,14 +93,14 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-using (var scope = app.Services.CreateScope())
-{
-    await VeriTohumlayici.BaslatAsync(scope.ServiceProvider);
-}
-
 app.MapMcp("/mcp").RequireAuthorization(new AuthorizeAttribute
 {
     AuthenticationSchemes = McpAnahtarKimlikDogrulama.SemaAdi
 });
+
+using (var scope = app.Services.CreateScope())
+{
+    await VeriTohumlayici.BaslatAsync(scope.ServiceProvider);
+}
 
 app.Run();
