@@ -13,6 +13,7 @@ public class AsiKaydiFormViewModel
 
     [Required(ErrorMessage = "Aşı adı zorunludur.")]
     [Display(Name = "Aşı Adı")]
+    [StringLength(100, ErrorMessage = "Aşı adı en fazla 100 karakter olabilir.")]
     public string AsiAdi { get; set; } = "";
 
     [Required(ErrorMessage = "Yapılma tarihi zorunludur.")]

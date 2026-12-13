@@ -6,6 +6,7 @@ public class KayitViewModel
 {
     [Required(ErrorMessage = "Ad soyad zorunludur.")]
     [Display(Name = "Ad Soyad")]
+    [StringLength(100, ErrorMessage = "Ad soyad en fazla 100 karakter olabilir.")]
     public string AdSoyad { get; set; } = "";
 
     [Required(ErrorMessage = "E-posta zorunludur.")]
@@ -16,6 +17,7 @@ public class KayitViewModel
     [Required(ErrorMessage = "Şifre zorunludur.")]
     [DataType(DataType.Password)]
     [Display(Name = "Şifre")]
+    [StringLength(100, MinimumLength = 3, ErrorMessage = "Şifre en az 3 karakter olmalıdır.")]
     public string Sifre { get; set; } = "";
 
     [Required(ErrorMessage = "Şifre tekrarı zorunludur.")]

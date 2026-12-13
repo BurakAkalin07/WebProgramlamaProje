@@ -29,6 +29,10 @@ public class HizmetlerController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Olustur([Bind("Ad,SureDakika,Ucret")] Hizmet hizmet)
     {
+        hizmet.Ad = hizmet.Ad?.Trim() ?? "";
+        if (await _db.Hizmetler.AnyAsync(h => h.Ad == hizmet.Ad))
+            ModelState.AddModelError(nameof(hizmet.Ad), "Bu adla bir hizmet zaten var.");
+
         if (!ModelState.IsValid)
             return View(hizmet);
 
@@ -53,6 +57,11 @@ public class HizmetlerController : Controller
     public async Task<IActionResult> Duzenle(int id, [Bind("Id,Ad,SureDakika,Ucret")] Hizmet form)
     {
         if (id != form.Id) return NotFound();
+
+        form.Ad = form.Ad?.Trim() ?? "";
+        if (await _db.Hizmetler.AnyAsync(h => h.Ad == form.Ad && h.Id != id))
+            ModelState.AddModelError(nameof(form.Ad), "Bu adla başka bir hizmet zaten var.");
+
         if (!ModelState.IsValid) return View(form);
 
         var hizmet = await _db.Hizmetler.FindAsync(id);

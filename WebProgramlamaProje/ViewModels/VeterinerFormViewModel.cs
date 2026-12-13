@@ -9,10 +9,12 @@ public class VeterinerFormViewModel
 
     [Required(ErrorMessage = "Ad soyad zorunludur.")]
     [Display(Name = "Ad Soyad")]
+    [StringLength(100, ErrorMessage = "Ad soyad en fazla 100 karakter olabilir.")]
     public string AdSoyad { get; set; } = "";
 
     [Required(ErrorMessage = "Uzmanlık alanı zorunludur.")]
     [Display(Name = "Uzmanlık Alanı")]
+    [StringLength(100, ErrorMessage = "Uzmanlık alanı en fazla 100 karakter olabilir.")]
     public string UzmanlikAlani { get; set; } = "";
 
     [Required(ErrorMessage = "E-posta zorunludur.")]

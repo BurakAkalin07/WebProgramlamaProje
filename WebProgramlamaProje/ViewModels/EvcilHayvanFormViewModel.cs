@@ -10,11 +10,13 @@ public class EvcilHayvanFormViewModel
 
     [Required(ErrorMessage = "Hayvanın adı zorunludur.")]
     [Display(Name = "Adı")]
+    [StringLength(50, ErrorMessage = "Ad en fazla 50 karakter olabilir.")]
     public string Ad { get; set; } = "";
 
     [Required(ErrorMessage = "Tür seçiniz.")]
     [Display(Name = "Tür")]
     public string Tur { get; set; } = "";
+    [StringLength(50, ErrorMessage = "Irk en fazla 50 karakter olabilir.")]
 
     [Display(Name = "Irk")]
     public string? Irk { get; set; }
