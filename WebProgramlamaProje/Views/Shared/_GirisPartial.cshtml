@@ -2,18 +2,18 @@
 @using WebProgramlamaProje.Models
 @inject SignInManager<Kullanici> GirisYoneticisi
 
-<ul class="navbar-nav align-items-lg-center">
+<ul class="navbar-nav align-items-lg-center gap-lg-1">
     @if (GirisYoneticisi.IsSignedIn(User))
     {
         <li class="nav-item">
             <a class="nav-link" asp-controller="McpAnahtari" asp-action="Index">MCP Anahtarı</a>
         </li>
         <li class="nav-item">
-            <span class="navbar-text me-3">@User.Identity?.Name</span>
+            <span class="navbar-text px-lg-2">@User.Identity?.Name</span>
         </li>
         <li class="nav-item">
             <form asp-controller="Hesap" asp-action="Cikis" method="post" class="d-inline">
-                <button type="submit" class="btn btn-outline-light btn-sm">Çıkış</button>
+                <button type="submit" class="btn btn-outline-primary btn-sm">Çıkış</button>
             </form>
         </li>
     }
@@ -23,7 +23,7 @@
             <a class="nav-link" asp-controller="Hesap" asp-action="Giris">Giriş</a>
         </li>
         <li class="nav-item">
-            <a class="btn btn-light btn-sm" asp-controller="Hesap" asp-action="Kayit">Kayıt Ol</a>
+            <a class="btn btn-primary btn-sm" asp-controller="Hesap" asp-action="Kayit">Kayıt Ol</a>
         </li>
     }
 </ul>

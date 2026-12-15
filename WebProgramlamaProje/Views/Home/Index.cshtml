@@ -3,59 +3,74 @@
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<section class="hero p-5 mb-5 text-center">
-    <h1 class="display-5 fw-bold">Evcil dostunuz için kolay randevu</h1>
-    <p class="lead mb-4">Hizmetleri inceleyin, uygun hekimi ve saati seçin, aşı takvimini takip edin.</p>
+<section class="hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <h1>Randevu alın, aşıları kaçırmayın.</h1>
+            <p class="lead">
+                Hekimin boş saatlerini görün, evcil hayvanınız için birkaç adımda randevu oluşturun.
+                Aşı tarihleri kayıtlarınızda hazır durur.
+            </p>
 
-    @if (User.IsInRole("Admin"))
-    {
-        <a asp-controller="Yonetim" asp-action="Index" class="btn btn-light btn-lg">Yönetim Paneli</a>
-    }
-    else if (User.IsInRole("Veteriner"))
-    {
-        <a asp-controller="VeterinerPaneli" asp-action="Index" class="btn btn-light btn-lg">Randevularım</a>
-    }
-    else if (User.IsInRole("Uye"))
-    {
-        <a asp-controller="Randevular" asp-action="Al" class="btn btn-light btn-lg me-2">Randevu Al</a>
-        <a asp-controller="EvcilHayvanlar" asp-action="Index" class="btn btn-outline-light btn-lg">Evcil Hayvanlarım</a>
-    }
-    else
-    {
-        <a asp-controller="Hesap" asp-action="Giris" class="btn btn-light btn-lg me-2">Giriş Yap</a>
-        <a asp-controller="Hesap" asp-action="Kayit" class="btn btn-outline-light btn-lg">Kayıt Ol</a>
-    }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Yonetim" asp-action="Index" class="btn btn-primary btn-lg">Yönetim paneline git</a>
+            }
+            else if (User.IsInRole("Veteriner"))
+            {
+                <a asp-controller="VeterinerPaneli" asp-action="Index" class="btn btn-primary btn-lg">Randevularıma bak</a>
+            }
+            else if (User.IsInRole("Uye"))
+            {
+                <a asp-controller="Randevular" asp-action="Al" class="btn btn-primary btn-lg me-2">Randevu al</a>
+                <a asp-controller="EvcilHayvanlar" asp-action="Index" class="btn btn-outline-primary btn-lg">Evcil hayvanlarım</a>
+            }
+            else
+            {
+                <a asp-controller="Hesap" asp-action="Giris" class="btn btn-primary btn-lg me-2">Giriş yap</a>
+                <a asp-controller="Hesap" asp-action="Kayit" class="btn btn-outline-primary btn-lg">Kayıt ol</a>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="randevu-karti">
+                <div class="ust">
+                    <div class="hayvan">Pamuk</div>
+                    <div class="text-muted">Kedi, Tekir</div>
+                    <dl>
+                        <dt>Hizmet</dt>
+                        <dd>Aşı (15 dk)</dd>
+                        <dt>Hekim</dt>
+                        <dd>Dr. Ayşe Demir</dd>
+                        <dt>Zaman</dt>
+                        <dd>Salı, 10:00</dd>
+                    </dl>
+                </div>
+                <div class="alt d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">Sonraki aşı yaklaşıyor</span>
+                    <span class="damga">Onaylandı</span>
+                </div>
+            </div>
+            <p class="text-center text-muted small mt-3 mb-0">Örnek randevu kartı</p>
+        </div>
+    </div>
 </section>
 
-<div class="row g-4 mb-5">
-    <div class="col-md-4">
-        <div class="card ozellik-kart h-100">
-            <div class="card-body text-center">
-                <div class="fs-1"></div>
-                <h5 class="card-title">Online Randevu</h5>
-                <p class="card-text text-muted">Hizmeti ve hekimi seçin, boş saatleri görün, randevunuzu saniyeler içinde oluşturun.</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card ozellik-kart h-100">
-            <div class="card-body text-center">
-                <div class="fs-1"></div>
-                <h5 class="card-title">Aşı Takibi</h5>
-                <p class="card-text text-muted">Evcil hayvanınızın aşı geçmişini ve yaklaşan dozları tek yerden izleyin.</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card ozellik-kart h-100">
-            <div class="card-body text-center">
-                <div class="fs-1"></div>
-                <h5 class="card-title">Yapay Zekâ Asistanı</h5>
-                <p class="card-text text-muted">MCP desteğiyle bir asistana "Pamuk'un sonraki aşısı ne zaman?" diye sorabilirsiniz.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<h3 class="mb-3">Nasıl çalışır?</h3>
+<ol class="adimlar">
+    <li>
+        <strong>Hayvanınızı ekleyin</strong>
+        Türünü, ırkını, doğum tarihini ve kilosunu bir kez kaydedin.
+    </li>
+    <li>
+        <strong>Hizmeti ve saati seçin</strong>
+        Hekimin boş saatleri, hizmetin süresine göre otomatik listelenir.
+    </li>
+    <li>
+        <strong>Onayı bekleyin</strong>
+        Veteriner randevunuzu onaylar, muayene notu kaydınıza eklenir.
+    </li>
+</ol>
 
 <div class="row g-4">
     <div class="col-lg-8">
@@ -88,16 +103,20 @@
         }
     </div>
     <div class="col-lg-4">
-        <h3 class="mb-3">Klinik Bilgileri</h3>
+        <h3 class="mb-3">Klinik bilgileri</h3>
         @if (Model.Klinik != null)
         {
-            <div class="card ozellik-kart">
-                <div class="card-body">
-                    <h5 class="card-title">@Model.Klinik.Ad</h5>
-                    <p class="mb-1">📍 @Model.Klinik.Adres</p>
-                    <p class="mb-1">📞 @Model.Klinik.Telefon</p>
-                    <p class="mb-0">🕘 @(Model.Klinik.AcilisSaati.ToString("hh\\:mm")) - @(Model.Klinik.KapanisSaati.ToString("hh\\:mm"))</p>
-                </div>
+            <div class="bilgi-kutusu">
+                <dl class="mb-0">
+                    <dt>Klinik</dt>
+                    <dd>@Model.Klinik.Ad</dd>
+                    <dt>Adres</dt>
+                    <dd>@Model.Klinik.Adres</dd>
+                    <dt>Telefon</dt>
+                    <dd>@Model.Klinik.Telefon</dd>
+                    <dt>Çalışma saatleri</dt>
+                    <dd>@Model.Klinik.AcilisSaati.ToString("hh\\:mm") ile @Model.Klinik.KapanisSaati.ToString("hh\\:mm") arası</dd>
+                </dl>
             </div>
         }
     </div>

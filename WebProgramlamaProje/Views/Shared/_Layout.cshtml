@@ -5,90 +5,133 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - WebProgramlamaProje</title>
     <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebProgramlamaProje.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
-            <div class="container">
-                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">🐾 VetKlinik</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
-                        aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="anaMenu">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
-                        </li>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+                    <g fill="currentColor">
+                        <ellipse cx="6" cy="15" rx="3" ry="4" />
+                        <ellipse cx="12" cy="8" rx="3" ry="4.2" />
+                        <ellipse cx="20" cy="8" rx="3" ry="4.2" />
+                        <ellipse cx="26" cy="15" rx="3" ry="4" />
+                        <path d="M16 15c-5 0-9 4.5-9 8 0 2.5 2 3.7 4 3.7 2 0 3.3-1 5-1s3 1 5 1c2 0 4-1.2 4-3.7 0-3.5-4-8-9-8z" />
+                    </g>
+                </svg>
+                VetKlinik
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
+                    aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="anaMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                    </li>
 
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Yonetim" asp-action="Index">Yönetim Paneli</a>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tanımlar</a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
-                                    <li><a class="dropdown-item" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
-                                    <li><a class="dropdown-item" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a></li>
-                                </ul>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevular</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Raporlar" asp-action="Index">Raporlar</a>
-                            </li>
-                        }
-                        else if (User.IsInRole("Veteriner"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="VeterinerPaneli" asp-action="Index">Randevularım</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a>
-                            </li>
-                        }
-                        else if (User.IsInRole("Uye"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlarım</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevularım</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Randevular" asp-action="Al">Randevu Al</a>
-                            </li>
-                        }
-                    </ul>
-                    <partial name="_GirisPartial" />
-                </div>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Yonetim" asp-action="Index">Yönetim Paneli</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tanımlar</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
+                                <li><a class="dropdown-item" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
+                                <li><a class="dropdown-item" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
+                                <li><a class="dropdown-item" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevular</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Raporlar" asp-action="Index">Raporlar</a>
+                        </li>
+                    }
+                    else if (User.IsInRole("Veteriner"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="VeterinerPaneli" asp-action="Index">Randevularım</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a>
+                        </li>
+                    }
+                    else if (User.IsInRole("Uye"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlarım</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevularım</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Randevular" asp-action="Al">Randevu Al</a>
+                        </li>
+                    }
+                </ul>
+                <partial name="_GirisPartial" />
             </div>
-        </nav>
-    </header>
+        </div>
+    </nav>
+</header>
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 VetKlinik 
-        </div>
-    </footer>
+    <footer class="footer">
+    <div class="container">
+        <span>VetKlinik</span>
+        <span>2026</span>
+    </div>
+</footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var yol = location.pathname.toLowerCase();
+            var baglantilar = Array.prototype.slice
+                .call(document.querySelectorAll('.navbar .nav-link[href], .navbar .dropdown-item[href]'))
+                .filter(function (a) { return a.getAttribute('href') !== '#'; });
+
+            var enIyi = null, enUzun = -1;
+            baglantilar.forEach(function (a) {
+                var h = a.getAttribute('href').toLowerCase();
+                var uyar = h === '/' ? yol === '/' : (yol === h || yol.indexOf(h + '/') === 0);
+                if (uyar && h.length > enUzun) { enUzun = h.length; enIyi = a; }
+            });
+            if (enIyi) {
+                enIyi.classList.add('active');
+                var acilir = enIyi.closest('.dropdown');
+                if (acilir) acilir.querySelector('.dropdown-toggle').classList.add('active');
+            }
+
+            document.querySelectorAll('main table.table').forEach(function (t) {
+                if (t.parentElement.classList.contains('table-responsive')) return;
+                var sarmal = document.createElement('div');
+                sarmal.className = 'table-responsive';
+                t.parentNode.insertBefore(sarmal, t);
+                sarmal.appendChild(t);
+            });
+        })();
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
