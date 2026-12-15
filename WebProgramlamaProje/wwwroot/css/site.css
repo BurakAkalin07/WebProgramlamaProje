@@ -29,3 +29,24 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.hero {
+    background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+    color: #fff;
+    border-radius: 1rem;
+}
+
+.ozellik-kart {
+    border: 0;
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .08);
+    transition: transform .15s;
+}
+
+    .ozellik-kart:hover {
+        transform: translateY(-4px);
+    }
+
+.sayac {
+    font-size: 2rem;
+    font-weight: 700;
+}

@@ -1,8 +1,104 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model WebProgramlamaProje.ViewModels.AnaSayfaViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero p-5 mb-5 text-center">
+    <h1 class="display-5 fw-bold">Evcil dostunuz için kolay randevu</h1>
+    <p class="lead mb-4">Hizmetleri inceleyin, uygun hekimi ve saati seçin, aşı takvimini takip edin.</p>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-controller="Yonetim" asp-action="Index" class="btn btn-light btn-lg">Yönetim Paneli</a>
+    }
+    else if (User.IsInRole("Veteriner"))
+    {
+        <a asp-controller="VeterinerPaneli" asp-action="Index" class="btn btn-light btn-lg">Randevularım</a>
+    }
+    else if (User.IsInRole("Uye"))
+    {
+        <a asp-controller="Randevular" asp-action="Al" class="btn btn-light btn-lg me-2">Randevu Al</a>
+        <a asp-controller="EvcilHayvanlar" asp-action="Index" class="btn btn-outline-light btn-lg">Evcil Hayvanlarım</a>
+    }
+    else
+    {
+        <a asp-controller="Hesap" asp-action="Giris" class="btn btn-light btn-lg me-2">Giriş Yap</a>
+        <a asp-controller="Hesap" asp-action="Kayit" class="btn btn-outline-light btn-lg">Kayıt Ol</a>
+    }
+</section>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card ozellik-kart h-100">
+            <div class="card-body text-center">
+                <div class="fs-1"></div>
+                <h5 class="card-title">Online Randevu</h5>
+                <p class="card-text text-muted">Hizmeti ve hekimi seçin, boş saatleri görün, randevunuzu saniyeler içinde oluşturun.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card ozellik-kart h-100">
+            <div class="card-body text-center">
+                <div class="fs-1"></div>
+                <h5 class="card-title">Aşı Takibi</h5>
+                <p class="card-text text-muted">Evcil hayvanınızın aşı geçmişini ve yaklaşan dozları tek yerden izleyin.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card ozellik-kart h-100">
+            <div class="card-body text-center">
+                <div class="fs-1"></div>
+                <h5 class="card-title">Yapay Zekâ Asistanı</h5>
+                <p class="card-text text-muted">MCP desteğiyle bir asistana "Pamuk'un sonraki aşısı ne zaman?" diye sorabilirsiniz.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <h3 class="mb-3">Hizmetlerimiz</h3>
+        @if (!Model.Hizmetler.Any())
+        {
+            <div class="alert alert-info">Henüz tanımlı hizmet yok.</div>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Hizmet</th>
+                        <th>Süre</th>
+                        <th class="text-end">Ücret</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model.Hizmetler)
+                    {
+                        <tr>
+                            <td>@h.Ad</td>
+                            <td>@h.SureDakika dk</td>
+                            <td class="text-end">@h.Ucret.ToString("N2") TL</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+    <div class="col-lg-4">
+        <h3 class="mb-3">Klinik Bilgileri</h3>
+        @if (Model.Klinik != null)
+        {
+            <div class="card ozellik-kart">
+                <div class="card-body">
+                    <h5 class="card-title">@Model.Klinik.Ad</h5>
+                    <p class="mb-1">📍 @Model.Klinik.Adres</p>
+                    <p class="mb-1">📞 @Model.Klinik.Telefon</p>
+                    <p class="mb-0">🕘 @(Model.Klinik.AcilisSaati.ToString("hh\\:mm")) - @(Model.Klinik.KapanisSaati.ToString("hh\\:mm"))</p>
+                </div>
+            </div>
+        }
+    </div>
 </div>

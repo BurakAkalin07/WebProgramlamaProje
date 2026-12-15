@@ -11,65 +11,62 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WebProgramlamaProje</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">🐾 VetKlinik</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu"
+                        aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="McpAnahtari" asp-action="Index">MCP Anahtarı</a>
-                            </li>
-                        }
+                <div class="collapse navbar-collapse" id="anaMenu">
+                    <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a>
+                                <a class="nav-link" asp-controller="Yonetim" asp-action="Index">Yönetim Paneli</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tanımlar</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
+                                    <li><a class="dropdown-item" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a></li>
+                                    <li><a class="dropdown-item" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a></li>
+                                </ul>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a>
+                                <a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevular</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Raporlar" asp-action="Index">Raporlar</a>
-                            </li>
-                        }
-
-                        @if (User.IsInRole("Uye") || User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlar</a>
-                            </li>
-                        }
-
-                        @if (User.IsInRole("Uye") || User.IsInRole("Admin") || User.IsInRole("Veteriner"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a>
+                                <a class="nav-link" asp-controller="Raporlar" asp-action="Index">Raporlar</a>
                             </li>
                         }
-
-                        @if (User.IsInRole("Uye") || User.IsInRole("Admin"))
+                        else if (User.IsInRole("Veteriner"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Randevular" asp-action="Index">Randevular</a>
+                                <a class="nav-link" asp-controller="VeterinerPaneli" asp-action="Index">Randevularım</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a>
                             </li>
                         }
-
-                        @if (User.IsInRole("Veteriner"))
+                        else if (User.IsInRole("Uye"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="VeterinerPaneli" asp-action="Index">Randevularım</a>
+                                <a class="nav-link" asp-controller="EvcilHayvanlar" asp-action="Index">Evcil Hayvanlarım</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="AsiKayitlari" asp-action="Index">Aşı Kayıtları</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Randevular" asp-action="Index">Randevularım</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Randevular" asp-action="Al">Randevu Al</a>
                             </li>
                         }
                     </ul>
@@ -86,7 +83,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - WebProgramlamaProje - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 VetKlinik 
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

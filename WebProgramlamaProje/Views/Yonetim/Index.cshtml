@@ -1,0 +1,72 @@
+﻿@model WebProgramlamaProje.ViewModels.YonetimPaneliViewModel
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+
+    var kartlar = new (string Baslik, int Deger, string Renk)[]
+    {
+        ("Toplam Randevu", Model.ToplamRandevu, "primary"),
+        ("Bekleyen", Model.BekleyenRandevu, "warning"),
+        ("Onaylı", Model.OnayliRandevu, "success"),
+        ("Tamamlanan", Model.TamamlananRandevu, "secondary"),
+        ("Veteriner", Model.VeterinerSayisi, "info"),
+        ("Hizmet", Model.HizmetSayisi, "info"),
+        ("Evcil Hayvan", Model.EvcilHayvanSayisi, "info"),
+        ("Üye", Model.UyeSayisi, "info")
+    };
+}
+
+<h2 class="mb-4">Yönetim Paneli</h2>
+
+<div class="row g-3 mb-4">
+    @foreach (var k in kartlar)
+    {
+        <div class="col-6 col-md-3">
+            <div class="card ozellik-kart text-center border-@k.Renk">
+                <div class="card-body">
+                    <div class="sayac">@k.Deger</div>
+                    <div class="text-muted">@k.Baslik</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="mb-4">
+    <a asp-controller="Hizmetler" asp-action="Index" class="btn btn-outline-success me-1 mb-1">Hizmetler</a>
+    <a asp-controller="Veterinerler" asp-action="Index" class="btn btn-outline-success me-1 mb-1">Veterinerler</a>
+    <a asp-controller="EvcilHayvanlar" asp-action="Index" class="btn btn-outline-success me-1 mb-1">Evcil Hayvanlar</a>
+    <a asp-controller="AsiKayitlari" asp-action="Index" class="btn btn-outline-success me-1 mb-1">Aşı Kayıtları</a>
+    <a asp-controller="Randevular" asp-action="Index" class="btn btn-outline-success me-1 mb-1">Randevular</a>
+    <a asp-controller="Raporlar" asp-action="Index" class="btn btn-outline-success me-1 mb-1">Raporlar</a>
+</div>
+
+<h4 class="mb-3">Onay Bekleyen Randevular</h4>
+@if (!Model.BekleyenListe.Any())
+{
+    <div class="alert alert-info">Onay bekleyen randevu yok.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Tarih / Saat</th>
+                <th>Evcil Hayvan</th>
+                <th>Hizmet</th>
+                <th>Veteriner</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.BekleyenListe)
+            {
+                <tr>
+                    <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@r.EvcilHayvan?.Ad</td>
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.Veteriner?.AdSoyad</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-controller="Randevular" asp-action="Index" class="btn btn-success">Onaylamak için Randevulara git</a>
+}
