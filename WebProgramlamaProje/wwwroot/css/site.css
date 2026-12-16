@@ -517,3 +517,20 @@ main form[class*="col-md-"] {
         padding-top: 1.25rem;
     }
 }
+
+html {
+    position: static !important;
+    min-height: 0 !important;
+}
+
+body {
+    margin-bottom: 0 !important;
+}
+
+.footer {
+    position: static !important;
+    bottom: auto !important;
+    width: auto !important;
+    white-space: normal !important;
+    line-height: 1.55 !important;
+}

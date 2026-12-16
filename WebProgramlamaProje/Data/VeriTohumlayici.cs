@@ -37,6 +37,13 @@ public static class VeriTohumlayici
             await db.SaveChangesAsync();
         }
 
+        var mevcutDemoUye = await kullaniciYoneticisi.FindByEmailAsync("uye@vetklinik.com");
+        if (mevcutDemoUye != null && mevcutDemoUye.AdSoyad == "Demo Üye")
+        {
+            mevcutDemoUye.AdSoyad = "Üye";
+            await kullaniciYoneticisi.UpdateAsync(mevcutDemoUye);
+        }
+
         if (await db.Hizmetler.AnyAsync() || await db.Veterinerler.AnyAsync())
             return;
 
@@ -68,7 +75,7 @@ public static class VeriTohumlayici
         }
         db.Veterinerler.Add(veteriner);
 
-        var uye = await HesapOlusturAsync(kullaniciYoneticisi, "uye@vetklinik.com", "uye123", "Demo Üye", "Uye");
+        var uye = await HesapOlusturAsync(kullaniciYoneticisi, "uye@vetklinik.com", "uye123", "Üye", "Uye");
         if (uye != null)
         {
             var hayvan = new EvcilHayvan
